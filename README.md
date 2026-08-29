@@ -98,9 +98,9 @@ taskboard/
 
 ## 👤 Autor
 
-**Hector Interiano**
-📚 Integración de Sistemas · Ciclo 02-2026
-🎓 UPED "Dr. Luis Alonso Aparicio" · Docente: Ing. Oscar Contreras
+**Hector Interiano** <br>
+📚 Integración de Sistemas · Ciclo 02-2026 <br>
+🎓 UPED "Dr. Luis Alonso Aparicio" · Docente: Ing. Oscar Contreras <br>
 
 ---
 
