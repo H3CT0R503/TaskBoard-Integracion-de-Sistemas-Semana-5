@@ -1,3 +1,53 @@
+# 💳 TaskBoard — Pasarela de Pagos
+
+> Proyecto integrador de **Integración de Sistemas (CE-ISC019)** — construido con el framework Laravel (rutas y controladores).
+
+![Laravel](https://img.shields.io/badge/Laravel-11.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Composer](https://img.shields.io/badge/Composer-2.x-885630?style=for-the-badge&logo=composer&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+---
+
+## 📖 Descripción
+
+**TaskBoard** es una **pasarela de pagos** desarrollada con **Laravel**, como proyecto integrador de la **Semana 5** de la materia Integración de Sistemas en la **Universidad Pedagógica de El Salvador "Dr. Luis Alonso Aparicio"**.
+
+Es una plataforma que permite a comercios afiliados recibir pagos de sus clientes y dar seguimiento a cada transacción hasta que el dinero es liquidado. El proyecto pone en práctica tres pilares del desarrollo web con Laravel:
+
+- 🛣️ **Enrutamiento (routing)** — conectar direcciones URL con acciones de la aplicación.
+- 🎯 **Rutas avanzadas** — parámetros opcionales, restricciones con `where()`, rutas con nombre y grupos.
+- 🎛️ **Controladores** — separar la lógica de negocio del archivo de rutas para un código mantenible.
+
+---
+
+## ✨ Características
+
+- ✅ Rutas web que devuelven texto plano, arreglos (JSON) y vistas.
+- ✅ Parámetros de ruta obligatorios (`{id}`) y opcionales (`{categoria?}`) con valor por defecto.
+- ✅ Restricción de formato con `where('id', '[0-9]+')` — solo acepta valores numéricos.
+- ✅ Rutas con nombre (`->name()`) y grupos con prefijo (`Route::prefix()->group()`).
+- ✅ Controladores generados con Artisan para cada entidad del sistema.
+- ✅ Modelo de datos de una pasarela de pagos: Comercio, Transacción y Evento de transacción.
+
+---
+
+## 🛠️ Tecnologías
+
+| Herramienta | Uso |
+|---|---|
+| **Laravel 11.x** | Framework principal |
+| **PHP 8.2+** | Lenguaje base |
+| **Composer** | Gestión de dependencias |
+| **Artisan** | CLI para generar código y servir la app |
+
+---
+
+## 📋 Requisitos
+
+- PHP **8.2** o superior
+- **Composer** instalado
+- Editor de código (recomendado: Visual Studio Code)
 
 ---
 
@@ -9,12 +59,12 @@
    cd NOMBRE-DEL-REPO
    ```
 
-2. **Instala las dependencias:**
+2. **Instala las dependencias** (esto regenera la carpeta `vendor/`):
    ```bash
    composer install
    ```
 
-3. **Crea el archivo de entorno y genera la clave de la app:**
+3. **Configura el entorno y genera la clave de la aplicación:**
    ```bash
    cp .env.example .env
    php artisan key:generate
@@ -24,84 +74,27 @@
    ```bash
    php artisan serve
    ```
-
-5. Abre en el navegador: **http://127.0.0.1:8000**
-
-> 💡 Deja la terminal con `php artisan serve` abierta mientras pruebas; cerrarla detiene el servidor.
+   Abre en el navegador: `http://127.0.0.1:8000`
 
 ---
 
-## 🗺️ Rutas disponibles
+## 🕹️ Uso
 
-### Rutas informativas (Guía N.º 1)
+Con el servidor corriendo (`php artisan serve`), visita las siguientes rutas en el navegador:
 
-| Método | URI | Respuesta |
-|---|---|---|
-| GET | `/taskboard` | Mensaje de bienvenida (texto) |
-| GET | `/acerca-de` | Qué es TaskBoard (texto) |
-| GET | `/contacto` | Nombre y correo del autor (texto) |
-| GET | `/comercios` | Lista de comercios de ejemplo (JSON) |
-| GET | `/estados` | Los 5 estados de una transacción (JSON) |
-| GET | `/transaccion/demo` | Transacción de ejemplo (JSON) |
-| GET | `/comercio/{nombre}` | Bienvenida con parámetro dinámico |
+| Ruta | Acción |
+|---|---|
+| `/taskboard` | Mensaje de bienvenida |
+| `/acerca-de` | Qué es TaskBoard (texto) |
+| `/contacto` | Nombre y correo del autor (texto) |
+| `/comercios` | Lista de comercios afiliados (JSON) |
+| `/estados` | Los 5 estados de una transacción (JSON) |
+| `/transaccion/demo` | Transacción de ejemplo (JSON) |
+| `/comercio/{id}` | Detalle de un comercio (solo IDs numéricos) |
+| `/transacciones` | Lista de transacciones (controlador) |
+| `/eventos-transaccion` | Eventos de una transacción (controlador) |
 
-### Rutas con controladores (Guía N.º 2)
-
-| Método | URI | Controlador → Método | Nombre |
-|---|---|---|---|
-| GET | `/comercios` | `ComercioController@index` | `comercios.index` |
-| GET | `/comercio/{id}` | `ComercioController@show` | `comercios.show` |
-| GET | `/transacciones` | `TransaccionController@index` | — |
-| GET | `/eventos-transaccion` | `EventoTransaccionController@index` | — |
-
-> El parámetro `{id}` está restringido a números con `->where('id', '[0-9]+')`. Visitar `/comercio/abc` devuelve un **404**.
-
----
-
-## 🕹️ Comandos útiles de Artisan
+Comandos útiles de Artisan:
 
 ```bash
-php artisan serve                          # Levanta el servidor de desarrollo
-php artisan make:controller NombreController  # Crea un controlador
-php artisan route:list                     # Lista todas las rutas registradas
-```
-
----
-
-## 📂 Estructura principal
-
-```text
-taskboard/
-├── app/
-│   └── Http/
-│       └── Controllers/     # ComercioController, TransaccionController, EventoTransaccionController
-├── routes/
-│   └── web.php              # Definición de todas las rutas web
-├── resources/views/         # Vistas Blade (welcome, etc.)
-├── config/                  # Configuración del proyecto
-├── public/                  # Punto de entrada (index.php)
-└── vendor/                  # Dependencias (generado por Composer, no se sube a Git)
-```
-
----
-
-## 🧠 Conceptos aplicados
-
-- **Ciclo de vida de una petición HTTP:** navegador → `public/index.php` → router (`web.php`) → closure/controlador → respuesta.
-- **Enrutamiento:** rutas GET que devuelven texto, arreglos (JSON) o vistas.
-- **Parámetros de ruta:** obligatorios `{id}` y opcionales `{categoria?}` con valor por defecto.
-- **Restricciones con `where()`:** validación de formato mediante expresiones regulares.
-- **Rutas con nombre y grupos:** `->name()` y `Route::prefix()->group()` para organizar.
-- **Controladores:** separar la lógica de negocio del archivo de rutas para un código mantenible.
-
----
-
-## 👤 Autor
-
-**Hector Interiano** <br>
-📚 Integración de Sistemas · Ciclo 02-2026 <br>
-🎓 UPED "Dr. Luis Alonso Aparicio" · Docente: Ing. Oscar Contreras <br>
-
----
-
-<p align="center">Hecho con 💙 y Laravel</p>
+php artisan serve                            # Levanta el servidor de desarrollo
